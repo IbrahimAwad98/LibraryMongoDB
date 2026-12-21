@@ -158,8 +158,13 @@ public class BooksPane extends VBox {
             String searchFor;
             if (mode == SearchMode.Rating) {
                 String input = searchField.getText().trim();
-                double ratingValue = Double.parseDouble(input);
-                searchFor = String.valueOf(ratingValue);
+                try {
+                    double ratingValue = Double.parseDouble(input);
+                    searchFor = String.valueOf(ratingValue);
+                } catch (NumberFormatException ex) {
+                    showAlertAndWait("Enter a valid rating!", Alert.AlertType.WARNING);
+                    return;
+                }
             } else {
                 searchFor = searchField.getText();
             }
